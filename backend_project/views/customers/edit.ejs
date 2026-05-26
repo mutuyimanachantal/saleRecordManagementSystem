@@ -1,0 +1,27 @@
+<%- include('../partials/header') %>
+<h2 class="mb-3">Edit Customer</h2>
+<form action="/customers/<%= customer._id %>?_method=PUT" method="POST">
+  <div class="mb-3">
+    <label class="form-label">Customer Number</label>
+    <input type="text" name="customerNumber" class="form-control" value="<%= customer.customerNumber %>" required>
+  </div>
+  <div class="mb-3">
+    <label class="form-label">First Name</label>
+    <input type="text" name="firstName" class="form-control" value="<%= customer.firstName %>" required>
+  </div>
+  <div class="mb-3">
+    <label class="form-label">Last Name</label>
+    <input type="text" name="lastName" class="form-control" value="<%= customer.lastName %>" required>
+  </div>
+  <div class="mb-3">
+    <label class="form-label">Telephone</label>
+    <input type="text" name="telephone" class="form-control" value="<%= customer.telephone %>" required>
+  </div>
+  <div class="mb-3">
+    <label class="form-label">Address</label>
+    <textarea name="address" class="form-control" required><%= customer.address %></textarea>
+  </div>
+  <button type="submit" class="btn btn-primary">Update</button>
+  <a href="/customers" class="btn btn-secondary">Cancel</a>
+</form>
+<%- include('../partials/footer') %>

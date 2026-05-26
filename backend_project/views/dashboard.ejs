@@ -1,0 +1,64 @@
+<%- include('partials/header') %>
+<h2 class="mb-4">Dashboard</h2>
+<div class="row">
+  <div class="col-md-3 mb-3">
+    <div class="card text-bg-primary">
+      <div class="card-body">
+        <h5 class="card-title">Customers</h5>
+        <p class="card-text display-6"><%= counts.customers %></p>
+        <a href="/customers" class="text-white">View all &rarr;</a>
+      </div>
+    </div>
+  </div>
+  <div class="col-md-3 mb-3">
+    <div class="card text-bg-success">
+      <div class="card-body">
+        <h5 class="card-title">Products</h5>
+        <p class="card-text display-6"><%= counts.products %></p>
+        <a href="/products" class="text-white">View all &rarr;</a>
+      </div>
+    </div>
+  </div>
+  <div class="col-md-3 mb-3">
+    <div class="card text-bg-info">
+      <div class="card-body">
+        <h5 class="card-title">Sales</h5>
+        <p class="card-text display-6"><%= counts.sales %></p>
+        <a href="/sales" class="text-white">View all &rarr;</a>
+      </div>
+    </div>
+  </div>
+  <div class="col-md-3 mb-3">
+    <div class="card text-bg-warning">
+      <div class="card-body">
+        <h5 class="card-title">Revenue</h5>
+        <p class="card-text display-6">$<%= counts.revenue.toFixed(2) %></p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<h3 class="mt-4 mb-3">Recent Sales</h3>
+<table class="table table-striped">
+  <thead>
+    <tr>
+      <th>Sale #</th>
+      <th>Customer</th>
+      <th>Date</th>
+      <th>Total</th>
+      <th></th>
+    </tr>
+  </thead>
+  <tbody>
+    <% sales.forEach(s => { %>
+    <tr>
+      <td><%= s.saleNumber %></td>
+      <td><%= s.customer ? s.customer.firstName + ' ' + s.customer.lastName : 'N/A' %></td>
+      <td><%= new Date(s.saleDate).toLocaleDateString() %></td>
+      <td>$<%= s.totalAmount.toFixed(2) %></td>
+      <td><a href="/sales/<%= s._id %>" class="btn btn-sm btn-info">View</a></td>
+    </tr>
+    <% }) %>
+  </tbody>
+</table>
+<%- include('partials/footer') %>
